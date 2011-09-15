@@ -39,7 +39,7 @@ node bin/collector.js &
 node bin/evaluator.js &
 ```
 
-You can now connect to localhost:1080 for the collector, and localhost:1081 for the evaluator and visualizer. You can visit <http://localhost:1081/> in your browser to start creating dashboards. At the moment only the older websockets protocol is supported so Chrome >13 (beta) will not work. You will need Chrome (stable; 10-13) or Safari 5.x.
+You can now connect to localhost:1080 for the collector, and localhost:1081 for the evaluator and visualizer. You can visit <http://localhost:1081/> in your browser to start creating dashboards. At the moment only the older websockets protocol is supported so you’ll need Chrome stable or Safari 5.x (Chrome beta won't work).
 
 To run the random data emitter:
 
