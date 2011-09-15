@@ -1,1 +1,48 @@
-Welcome to the cube wiki!
+## Installation
+
+If you’re on Mac OS and have [Homebrew](http://mxcl.github.com/homebrew/), you can install MongoDB, Node.js and NPM like so: 
+
+```
+brew install mongodb
+brew install node
+brew install npm
+```
+
+Cube is tested against MongoDB 1.8.3 and Node 0.4.8. If you want MongoDB to start automatically, you can also say:
+
+```
+mkdir -p ~/Library/LaunchAgents
+cp /usr/local/Cellar/mongodb/1.8.3-x86_64/org.mongodb.mongod.plist ~/Library/LaunchAgents/
+launchctl load -w ~/Library/LaunchAgents/org.mongodb.mongod.plist
+```
+
+Next you’ll need to install Cube’s node modules.
+
+```
+npm install
+```
+
+The dependencies are defined in [package.json](https://github.com/square/cube/tree/master/package.json). You can also install Cube directly via NPM if you don’t want to checkout the git repository: `npm install cube`.
+
+Lastly, you can the collections and indexes needed by Cube. Copy [schema-create.js](https://github.com/square/cube/tree/master/schema/schema-create.js) into your clipboard, then connect to MongoDB by running `mongo cube_development` in a terminal. Paste the clipboard into the shell to initialize the database.
+
+## Running
+
+To start Cube:
+
+```
+node lib/cube/server/collector.js &
+node lib/cube/server/evaluator.js &
+```
+
+You can now connect to localhost:1080 for the collector, and localhost:1081 for the evaluator and visualizer. You can visit <http://localhost:1081/> in your browser to start creating dashboards. To run the random data emitter:
+
+```
+node examples/emitter/random/random.js
+```
+
+You’ll want to ^C the random emitter after a few seconds. You can then reload your dashboard to see the new data.
+
+## Documentation
+
+Coming soon!
