@@ -35,8 +35,8 @@ Lastly, you create the collections and indexes needed by Cube. Copy [schema-crea
 To start Cube:
 
 ```
-node lib/cube/server/collector.js &
-node lib/cube/server/evaluator.js &
+node bin/collector.js &
+node bin/evaluator.js &
 ```
 
 You can now connect to localhost:1080 for the collector, and localhost:1081 for the evaluator and visualizer. You can visit <http://localhost:1081/> in your browser to start creating dashboards. To run the random data emitter:
