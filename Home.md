@@ -1,3 +1,7 @@
+## Documentation
+
+Coming soon!
+
 ## Installation
 
 If you’re on Mac OS and have [Homebrew](http://mxcl.github.com/homebrew/), you can install MongoDB, Node.js and NPM like so: 
@@ -26,7 +30,7 @@ The dependencies are defined in [package.json](https://github.com/square/cube/tr
 
 Lastly, you can the collections and indexes needed by Cube. Copy [schema-create.js](https://github.com/square/cube/tree/master/schema/schema-create.js) into your clipboard, then connect to MongoDB by running `mongo cube_development` in a terminal. Paste the clipboard into the shell to initialize the database.
 
-## Running
+## Usage
 
 To start Cube:
 
@@ -42,7 +46,3 @@ node examples/emitter/random/random.js
 ```
 
 You’ll want to ^C the random emitter after a few seconds. You can then reload your dashboard to see the new data.
-
-## Documentation
-
-Coming soon!
