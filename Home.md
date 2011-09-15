@@ -28,7 +28,7 @@ npm install
 
 The dependencies are defined in [package.json](https://github.com/square/cube/tree/master/package.json). You can also install Cube directly via NPM if you don’t want to checkout the git repository: `npm install cube`.
 
-Lastly, you can the collections and indexes needed by Cube. Copy [schema-create.js](https://github.com/square/cube/tree/master/schema/schema-create.js) into your clipboard, then connect to MongoDB by running `mongo cube_development` in a terminal. Paste the clipboard into the shell to initialize the database.
+Lastly, you create the collections and indexes needed by Cube. Copy [schema-create.js](https://github.com/square/cube/tree/master/schema/schema-create.js) into your clipboard, then connect to MongoDB by running `mongo cube_development` in a terminal. Paste the clipboard into the shell to initialize the database.
 
 ## Usage
 
