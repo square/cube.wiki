@@ -48,3 +48,8 @@ node examples/emitter/random/random.js
 ```
 
 You’ll want to ^C the random emitter after a few seconds. You can then reload your dashboard to see the new data.
+
+After you've loaded data with random.js, you can add your first chart:
+- Chart Type: Area Chart
+- Query Expression: sum(random)
+- Time Range: 1 Day / 5-Minute
