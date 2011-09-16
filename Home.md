@@ -1,5 +1,7 @@
 ## Documentation
 
+* [[FAQ]]
+
 Coming soon!
 
 ## Installation
