@@ -24,4 +24,4 @@ The available *filter* functions are:
 * ne - not equal to.
 * re - regular expression.
 
-If a filter is tested against an array, the filter will return true (include the event) if *any* element in the array passes the filter. Filters are tested against *literal* values, such as strings, numbers and booleans. Cube may allow testing of compound values in the future (arithmetic expressions on data fields, similar to how the event’s value is derived); note, however, that these filters would not be indexable.
+If a filter is tested against an array, the filter will return true (include the event) if *any* element in the array passes the filter. Filters are tested against *literal* values, such as strings, numbers and booleans. Cube may allow testing of compound values in the future (arithmetic expressions on data fields, similar to how the event’s value is derived); note, however, that these filters would not be indexable. Multiple filters can be chained together, such as *sum(request.ge(duration, 250).lt(duration, 500))*.
