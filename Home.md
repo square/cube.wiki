@@ -1,6 +1,8 @@
 ## Documentation
 
-Coming soon!
+* [[Query Syntax]]
+
+More coming soon!
 
 ## For Internal Use Only
 
