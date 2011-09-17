@@ -25,3 +25,5 @@ The available *filter* functions are:
 * re - regular expression.
 
 If a filter is tested against an array, the filter will return true (include the event) if *any* element in the array passes the filter. Filters are tested against *literal* values, such as strings, numbers and booleans. Cube may allow testing of compound values in the future (arithmetic expressions on data fields, similar to how the event’s value is derived); note, however, that these filters would not be indexable. Multiple filters can be chained together, such as *sum(request.ge(duration, 250).lt(duration, 500))*.
+
+The full query grammar is in [metric-expression.peg](/square/cube/tree/master/lib/cube/server/metric-expression.peg).
