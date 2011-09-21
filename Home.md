@@ -61,7 +61,15 @@ npm install
 
 The dependencies are defined in [package.json](https://github.com/square/cube/tree/master/package.json).
 
-Lastly, you create the collections and indexes needed by Cube. Copy [schema-create.js](https://github.com/square/cube/tree/master/schema/schema-create.js) into your clipboard, then connect to MongoDB by running `mongo cube_development` in a terminal. Paste the clipboard into the shell to initialize the database.
+Lastly, you create the collections and indexes needed by Cube in Mongo. Open a terminal:
+
+```
+cat schema/schema-create.js
+# copy the output into your clipboard.
+# Then connect to MongoDB:
+mongo cube_development
+# Paste the output from above / clipboard into the shell to initialize the database.
+```
 
 ## Usage
 
@@ -72,7 +80,7 @@ node bin/collector.js &
 node bin/evaluator.js &
 ```
 
-You can now connect to localhost:1080 for the collector, and localhost:1081 for the evaluator and visualizer. You can visit <http://localhost:1081/> in your browser to start creating dashboards. At the moment only the older websockets protocol is supported so you’ll need Chrome stable or Safari 5.x (Chrome beta won't work).
+You can now connect to localhost:1080 for the collector, and >http://localhost:1081> for the evaluator and visualizer. You can visit <http://localhost:1081/> in your browser to start creating dashboards. At the moment only the older websockets protocol is supported so you’ll need Chrome stable or Safari 5.x (Chrome beta won't work).
 
 To run the random data emitter:
 
