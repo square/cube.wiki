@@ -14,10 +14,9 @@ Cube is designed for internal use only. Cube does not provide access control, so
 
 Another method of access control is to hide Cube behind a secure, authenticated proxy (that speaks WebSockets). Even then, be aware that Cube is not yet hardened against denial-of-service attacks and other malicious requests, and is still in the early stages of development.
 
-## Installation
-
-If you’re on Mac OS X
-### via [Homebrew](http://mxcl.github.com/homebrew/) 
+## Installation (MongoDB)
+### Mac OS X
+#### via [Homebrew](http://mxcl.github.com/homebrew/) 
 You can install MongoDB, Node.js and NPM like so: 
 
 ```
@@ -25,7 +24,7 @@ brew install mongodb
 brew install node
 brew install npm
 ```
-### via [Macports](http://macports.org) 
+#### via [Macports](http://macports.org) 
 You can install MongoDB, Node.js and NPM like so: 
 
 ```
@@ -41,9 +40,21 @@ cp /usr/local/Cellar/mongodb/2.0.0-x86_64/org.mongodb.mongod.plist ~/Library/Lau
 launchctl load -w ~/Library/LaunchAgents/org.mongodb.mongod.plist
 ```
 
-Next you’ll need to install Cube’s node modules.
+### Linux
+
+#### Ubuntu 11.04
 
 ```
+sudo apt-get install mongodb mongodb-server
+```
+
+## Installation (Cube)
+
+Next you’ll need to install Cube’s node modules. 
+
+```
+git clone https://github.com/square/cube.git
+cd cube
 npm install
 ```
 
