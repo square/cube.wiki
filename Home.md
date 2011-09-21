@@ -16,12 +16,21 @@ Another method of access control is to hide Cube behind a secure, authenticated 
 
 ## Installation
 
-If you’re on Mac OS and have [Homebrew](http://mxcl.github.com/homebrew/), you can install MongoDB, Node.js and NPM like so: 
+If you’re on Mac OS X
+### via [Homebrew](http://mxcl.github.com/homebrew/) 
+You can install MongoDB, Node.js and NPM like so: 
 
 ```
 brew install mongodb
 brew install node
 brew install npm
+```
+### via [Macports](http://macports.org) 
+You can install MongoDB, Node.js and NPM like so: 
+
+```
+sudo port selfupdate
+sudo port install mongodb nodejs npm
 ```
 
 Cube is tested against MongoDB 1.8.3 and Node 0.4.8. If you want MongoDB to start automatically, you can also say:
