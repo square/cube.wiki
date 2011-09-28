@@ -80,9 +80,9 @@ node bin/collector.js &
 node bin/evaluator.js &
 ```
 
-You can now connect to localhost:1080 for the collector, and <http://localhost:1081> for the evaluator and visualizer. You can visit <http://localhost:1081/> in your browser to start creating dashboards. At the moment only the older websockets protocol is supported so you’ll need Chrome stable or Safari 5.x (Chrome beta won't work).
+You can now connect to localhost:1080 for the collector, and localhost:1081 for the evaluator and visualizer. You can visit <http://localhost:1081/> in your browser to start creating dashboards. Cube is tested mostly on Chrome, but should run in Firefox, Safari and IE9.
 
-You can send events to the collector using websockets, or HTTP. Connect your websockets client to `ws://localhost:1080/1.0/event/put`; note that currently only hixie draft 76 a.k.a. hybi draft 00-compliant websockets clients are supported. Once connected, send events one-at-a-time, each in their own text frame. To send events over HTTP, post a JSON array of the event objects to `http://localhost:1080/1.0/event/put`.
+You can send events to the collector using WebSockets or HTTP. For WebSockets, connect to `ws://localhost:1080/1.0/event/put`. Cube supports draft-10 as well as the older draft-76; however, support for the latter will likely be removed in the future when the standard stabilizes. Once connected, send events one-at-a-time, each in their own text frame. To send events over HTTP, post a JSON array of the event objects to `http://localhost:1080/1.0/event/put`.
 
 If you just want some data in order to play around with the dashboard, run the random data emitter:
 
