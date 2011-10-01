@@ -36,7 +36,7 @@ Cube is tested against MongoDB 1.8.3 and Node 0.4.8. If you want MongoDB to star
 
 ```
 mkdir -p ~/Library/LaunchAgents
-cp /usr/local/Cellar/mongodb/2.0.0-x86_64/org.mongodb.mongod.plist ~/Library/LaunchAgents/
+cp /usr/local/Cellar/mongodb/1.8.3-x86_64/org.mongodb.mongod.plist ~/Library/LaunchAgents/
 launchctl load -w ~/Library/LaunchAgents/org.mongodb.mongod.plist
 ```
 
