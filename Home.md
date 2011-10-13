@@ -1,6 +1,7 @@
 ## Documentation
 
 * [[Query Syntax]]
+* [[Collectd Integration]]
 
 More coming soon!
 
