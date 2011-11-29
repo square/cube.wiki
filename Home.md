@@ -65,11 +65,7 @@ The dependencies are defined in [package.json](https://github.com/square/cube/tr
 Lastly, you create the collections and indexes needed by Cube in Mongo. Open a terminal:
 
 ```
-cat schema/schema-create.js
-# copy the output into your clipboard.
-# Then connect to MongoDB:
-mongo cube_development
-# Paste the output from above / clipboard into the shell to initialize the database.
+cat schema/schema-create.js | mongo cube_development
 ```
 
 ## Usage
