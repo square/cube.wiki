@@ -62,12 +62,13 @@ npm install
 
 The dependencies are defined in [package.json](https://github.com/square/cube/tree/master/package.json).
 
-Lastly, you create the collections and indexes needed by Cube in Mongo. Open a terminal:
+Lastly, you create the collections and indexes needed by Cube in Mongo. Edit schema/schema-create.js and add the name of any metric type you would like to collect, to the array of existing types, then open a terminal:
 
 ```
 cat schema/schema-create.js | mongo cube_development
 ```
 
+ 
 ## Usage
 
 To start Cube:
