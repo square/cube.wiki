@@ -2,6 +2,7 @@
 
 * [[Query Syntax]]
 * [[Collectd Integration]]
+* [[POST Emitter using Curl]]
 
 More coming soon!
 
