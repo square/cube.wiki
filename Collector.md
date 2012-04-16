@@ -4,9 +4,7 @@ The **collector** is a server that runs (by default) on port 1080. The collector
 
 <a href="#wiki-event_put" name="event_put">#</a> **/1.0/event/put**
 
-Post events to Cube. The endpoint supports both HTTP POST and WebSockets.
-
-For HTTP POST, the body of the POST request should be a [JSON](http://json.org)-encoded array of events. For example, to post a single "request" event, you can post:
+Post events to Cube. The endpoint supports both HTTP POST and WebSockets. For HTTP POST, the body of the POST request should be a [JSON](http://json.org)-encoded array of events. For example, to post a single "request" event, you can post:
 
 ```js
 [
