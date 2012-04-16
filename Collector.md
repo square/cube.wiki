@@ -27,7 +27,7 @@ Post events to Cube. The endpoint supports both HTTP POST and WebSockets. For HT
 
 If the post is successful, the endpoint returns a status 200 with the body "{}". If the post fails, a status 400 is returned with the body "{error: *message*}", where *message* is a description of what went wrong.
 
-For WebSockets, any message you send will be interpreted as an event to save. This event should be JSON encoded. For example, to post a single "request" event:
+For WebSockets, simply send events as messages. Each event should be JSON encoded. For example, to post a single "request" event:
 
 ```js
 var socket = new WebSocket("ws://localhost:1080/1.0/event/put");
