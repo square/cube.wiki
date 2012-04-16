@@ -1,7 +1,7 @@
 ## Documentation
 
 * [[Query Syntax]]
-* [Collectd Integration](Collectd)
+* [Collectd Integration](./Collectd)
 * [[POST Emitter using Curl]]
 
 More coming soon!
