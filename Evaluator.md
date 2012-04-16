@@ -11,10 +11,10 @@ Request events from Cube. The endpoint supports both HTTP GET and WebSockets. Fo
 * stop - the stop date for events, exclusive; defaults to now.
 * limit - the maximum number of events to return; defaults to ten thousand.
 
-For example, to see the most recent "cube_request" event, say:
+For example, to get the time and IP address of the most recent "cube_request" event, say:
 
 ```
-http://localhost:1081/1.0/event?expression=cube_request&limit=1
+http://localhost:1081/1.0/event?expression=cube_request(ip)&limit=1
 ```
 
 To see all the requests to this endpoint on April 16, 2012, say:
