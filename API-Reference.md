@@ -17,7 +17,7 @@ The Evaluator is a server that runs (by default) on port 1081.
 
 ## [[Events]]
 
-* event.type - the event type (such as "request"); typically singular, of the form /[a-z_][a-zA-Z0-9_]*/.
+* event.type - the event type (such as "request"); typically singular, of the form /[a-z\_][a-zA-Z0-9\_]*/.
 * event.time - the event time in ISO 8601 format, UTC.
 * event.data - optional; additional event data to store.
 * event.id - optional; a unique identifier for the event, so it can be updated later.
