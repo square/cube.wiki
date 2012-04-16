@@ -17,10 +17,14 @@ The generic structure of a collectd event is:
   "time": "<time>",
   "type": "collectd",
   "data": {
-    "<plugin>": {"<type>": {"<dsname>": value}},
     "host": "<host>",
     "plugin": "<plugin_instance>",
-    "type": "<type_instance>"
+    "type": "<type_instance>",
+    "<plugin>": {
+      "<type>": {
+        "<dsname>": value
+      }
+    }
   }
 }
 ```
