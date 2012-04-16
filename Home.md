@@ -24,8 +24,8 @@ You can install MongoDB, Node.js and NPM like so:
 ```
 brew install mongodb
 brew install node
-curl http://npmjs.org/install.sh | sh
 ```
+
 #### via [Macports](http://macports.org) 
 You can install MongoDB, Node.js and NPM like so: 
 
