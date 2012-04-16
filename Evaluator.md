@@ -96,8 +96,6 @@ socket.onmessage = function(message) {
 };
 ```
 
-The WebSockets endpoint also supports a streaming interface, where the stop time is omitted. In this case, Cube will continuously send new events as they arrive. If there is lag in the arriving events (for example, because your emitters are replicating data from a secondary source, such as a SQL database), you may wish to specify a delay parameter to time-shift the event stream by some milliseconds. The default delay is five seconds (`5000`). If events are further delayed, the streaming API may skip events.
-
 <a href="#wiki-types_get" name="types_get">#</a> **/1.0/types/get**
 
 Request known event types from Cube. The endpoint supports both HTTP GET and WebSockets. For example, to query the known event types using [d3.json](/mbostock/d3/wiki/Requests#wiki-d3_json), you can say:
