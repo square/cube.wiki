@@ -11,9 +11,9 @@ The Collector is a server that runs (by default) on port 1080.
 
 The Evaluator is a server that runs (by default) on port 1081.
 
-* /1.0/event/get - query events.
-* /1.0/metric/get - query metrics.
-* /1.0/types/get - query known event types.
+* [/1.0/event/get](Evaluator#wiki-event_get) - query events.
+* [/1.0/metric/get](Evaluator#wiki-metric_get) - query metrics.
+* [/1.0/types/get](Evaluator#wiki-types_get) - query known event types.
 
 ## [[Events]]
 
