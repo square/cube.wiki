@@ -1,6 +1,7 @@
 ## Documentation
 
 * [[Release Notes]]
+* [[API Reference]]
 * [[Query Syntax]]
 * [Collectd Integration](wiki/Collectd)
 * [[POST Emitter using Curl]]
