@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ **Collector**
 
-The **collector** is a server that runs (by default) on port 1080. The collector exists to receive [events](Events) from [emitters](Emitter) (client programs that you write) and save them to Cube's [Mongo database](Storage). The collector also invalidates any cached metrics that were associated with the incoming events, so that the latest values are always to [evaluator](Evaluator) clients.
+The **collector** is a server that runs (by default) on port 1080. The collector exists to receive [events](Events) from [emitters](Emitter) (client programs that you write) and save them to Cube's [Mongo database](Storage). The collector also invalidates any cached [metrics](Metrics) that were associated with the incoming events, so that the latest values are always to [evaluator](Evaluator) clients.
 
 <a href="#wiki-event_put" name="event_put">#</a> **/1.0/event/put**
 
