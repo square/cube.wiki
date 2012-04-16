@@ -4,7 +4,7 @@ The **collector** is a server that runs (by default) on port 1080. The collector
 
 <a href="#wiki-event_put" name="event_put">#</a> **/1.0/event/put**
 
-Post events to Cube. The endpoint supports both HTTP POST and WebSockets. For HTTP, the body of the request should be a [JSON](http://json.org)-encoded array of events. For example, to post a single "request" event:
+Post [events](Events) to Cube. The endpoint supports both HTTP POST and WebSockets. For HTTP, the body of the request should be a [JSON](http://json.org)-encoded array of events. For example, to post a single "request" event:
 
 ```js
 [
@@ -25,7 +25,13 @@ Post events to Cube. The endpoint supports both HTTP POST and WebSockets. For HT
 ]
 ```
 
-If the post is successful, the endpoint returns a status 200 with the body "{}". If the post fails, a status 400 is returned with the body "{error: *message*}", where *message* is a description of what went wrong. For more details on what events look like, see the [[Events]] documentation.
+If the above is in a file `events.json`, you can use [curl](http://curl.haxx.se/) to POST the event:
+
+```
+curl -X POST -d @events.json http://localhost:1080/1.0/event/put
+```
+
+If the post is successful, the endpoint returns a status 200 with the body "{}". If the post fails, a status 400 is returned with the body "{error: *message*}", where *message* is a description of what went wrong.
 
 For WebSockets, simply send events as messages. Each event should be JSON encoded. For example, to post a single "request" event:
 
