@@ -1,0 +1,29 @@
+## [0.2.0](/square/cube/compare/v0.1.0...0.2.0) - Under Development
+
+* /types endpoint for querying known event types.
+* Create event and metric collections automatically.
+* HTTP GET for events, with more powerful parameters (e.g., ?limit=1 for most recent).
+* Meta events for logging: cube_request and cube_compute.
+* Vastly improved collectd integration (better event representation, faster, 5.0.2 support).
+* Replace 20-second tier with 10-second tier; remove week and year tiers.
+* Serialized metric computation by event type (avoids redundant computation).
+* Automatic retry on error for emitters, collectors and evaluator.
+* More precise metric invalidation to greatly improve performance.
+* Replace dashboard builder with static file server.
+* Event stream delay can be customized.
+* MongoDB authentication.
+* Bug fixes.
+
+## [0.1.0](/square/cube/compare/v0.0.1...v0.1.0) - January 18, 2012
+
+* HTTP GET for metrics.
+* 20-second tier.
+* Node 0.6.x support.
+* `in` query filter.
+* Streaming /event/get.
+* Update WebSockets to [RFC 6455](http://tools.ietf.org/html/rfc6455).
+* Bug fixes.
+
+## [0.0.1](/square/cube/commits/v0.0.1) - September 15, 2011
+
+First release.
