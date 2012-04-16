@@ -4,9 +4,8 @@
 
 The Collector is a server that runs (by default) on port 1080.
 
-* /1.0/event/put - post events.
-* /collectd - receive events from collectd.
-* configuration - various parameters to control the Collector.
+* [/1.0/event/put](Collector#wiki-event_put) - post events.
+* [/collectd](Collector#wiki-collectd) - receive events from collectd.
 
 ## [[Evaluator]]
 
@@ -15,7 +14,6 @@ The Evaluator is a server that runs (by default) on port 1081.
 * /1.0/event/get - query events.
 * /1.0/metric/get - query metrics.
 * /1.0/types/get - query known event types.
-* configuration - various parameters to control the Evaluator.
 
 ## [[Storage]]
 
