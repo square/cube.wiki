@@ -7,8 +7,8 @@ The **evaluator** is a server that runs by default on port 1081. Evaluators comp
 Request events from Cube. The endpoint supports both HTTP GET and WebSockets. For HTTP, the supported query parameters are as follows:
 
 * expression - an [event expression](Queries#wiki-event) specifying the desired events.
-* start - the start date for events, inclusive; defaults to UNIX epoch.
-* stop - the stop date for events, exclusive; defaults to now.
+* start - the start date for events, inclusive, ISO 8601; defaults to UNIX epoch.
+* stop - the stop date for events, exclusive, ISO 8601; defaults to now.
 * limit - the maximum number of events to return; defaults to ten thousand.
 
 For example, to get the time and IP address of the most recent "cube_request" event, say:
@@ -28,7 +28,7 @@ If the request is successful, the endpoint returns a status 200 and an array of 
 For WebSockets, send metric requests as messages. Each request should be JSON encoded. For example, to repeat the above request over WebSockets:
 
 ```js
-var socket = new WebSocket("ws://localhost:1080/1.0/event/get");
+var socket = new WebSocket("ws://localhost:1081/1.0/event/get");
 
 socket.onopen = function() {
   socket.send(JSON.stringify({
@@ -43,12 +43,90 @@ socket.onmessage = function(message) {
 };
 ```
 
-The WebSockets endpoint also supports a streaming interface, where the stop time is omitted. In this case, Cube will continuously send new events as they arrive. If there is lag in the arriving events (for example, because the events are replicated from a secondary data source, such as a SQL database), you may wish to specify a delay parameter to time-shift the event stream by some milliseconds. The default delay is five seconds (`5000`). If events lag further than this delay, the streaming API may skip events.
+The WebSockets endpoint also supports a streaming interface, where the stop time is omitted. In this case, Cube will continuously send new events as they arrive. If there is lag in the arriving events (for example, because your emitters are replicating data from a secondary source, such as a SQL database), you may wish to specify a delay parameter to time-shift the event stream by some milliseconds. The default delay is five seconds (`5000`). If events are further delayed, the streaming API may skip events.
 
 <a href="#wiki-metric_get" name="metric_get">#</a> **/1.0/metric/get**
 
+Request metrics from Cube. The endpoint supports both HTTP GET and WebSockets. For HTTP, the supported query parameters are as follows:
+
+* expression - a [metric expression](Queries#wiki-metric) specifying the desired metric.
+* start - the start date for metrics, inclusive, ISO 8601; defaults to UNIX epoch.
+* stop - the stop date for metrics, exclusive, ISO 8601; defaults to now.
+* step - the step interval for metrics, in milliseconds.
+* limit - the maximum number of metrics to return; defaults to ten thousand.
+
+Cube supports five metric resolutions:
+
+* 1e4 - 10-second
+* 6e4 - 1-minute
+* 3e5 - 5-minute
+* 36e5 - 1-hour
+* 864e5 - 1-day
+
+For example, to get the number of "cube_request" events in the last minute, say:
+
+```
+http://localhost:1081/1.0/metric?expression=sum(cube_request)&step=6e4&limit=1
+```
+
+To see all the requests on April 16, 2012 between 4:00 PM and 5:00 PM UTC, say:
+
+```
+http://localhost:1081/1.0/metric?expression=sum(cube_request)&start=2012-04-16T16:00Z&stop=2012-04-16T17:00Z&step=6e4
+```
+
+If the request is successful, the endpoint returns a status 200 and an array of JSON-encoded [metric values](Metrics). If the request fails, a status 400 is returned with "{error: *message*}", where *message* is a description of what went wrong.
+
+For WebSockets, send metric requests as messages. Each request should be JSON encoded. For example, to repeat the above request over WebSockets:
+
+```js
+var socket = new WebSocket("ws://localhost:1081/1.0/metric/get");
+
+socket.onopen = function() {
+  socket.send(JSON.stringify({
+    "expression": "sum(cube_request)",
+    "start": "2012-04-16T16:00:00Z",
+    "stop": "2012-04-16T17:00:00Z",
+    "step": 6e4
+  }));
+};
+
+socket.onmessage = function(message) {
+  console.log(JSON.parse(message.data));
+};
+```
+
+The WebSockets endpoint also supports a streaming interface, where the stop time is omitted. In this case, Cube will continuously send new events as they arrive. If there is lag in the arriving events (for example, because your emitters are replicating data from a secondary source, such as a SQL database), you may wish to specify a delay parameter to time-shift the event stream by some milliseconds. The default delay is five seconds (`5000`). If events are further delayed, the streaming API may skip events.
+
 <a href="#wiki-types_get" name="types_get">#</a> **/1.0/types/get**
 
+Request known event types from Cube. The endpoint supports both HTTP GET and WebSockets. For example, to query the known event types using [d3.json](/mbostock/d3/wiki/Requests#wiki-d3_json), you can say:
+
+```js
+d3.json("/1.0/types", function(types) {
+  console.log(types);
+});
+```
+
+Which will return an array of names, such as:
+
+```js
+["collectd", "cube_compute", "cube_request", "random", "test"]
+```
+
+A WebSockets interface is provided for consistency, though there's little reason to use it over the simpler HTTP GET request:
+
+```js
+var socket = new WebSocket("ws://localhost:1081/1.0/types/get");
+
+socket.onopen = function() {
+  socket.send(JSON.stringify({}));
+};
+
+socket.onmessage = function(message) {
+  console.log(JSON.parse(message.data));
+};
+```
 
 ## Configuration
 
