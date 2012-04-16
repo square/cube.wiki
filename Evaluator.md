@@ -25,7 +25,7 @@ http://localhost:1081/1.0/event?expression=cube_request.eq(path,'/1.0/event')&st
 
 If the request is successful, the endpoint returns a status 200 and an array of JSON-encoded events. If the request fails, a status 400 is returned with "{error: *message*}", where *message* is a description of what went wrong.
 
-For WebSockets, send metric requests as messages. Each request should be JSON encoded. For example, to repeat the above request over WebSockets:
+For WebSockets, send event requests as messages. Each request should be JSON-encoded. For example, to repeat the above request over WebSockets:
 
 ```js
 var socket = new WebSocket("ws://localhost:1081/1.0/event/get");
