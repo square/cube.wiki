@@ -1,4 +1,4 @@
-Assuming your collector is running on localhost port 1080. Edit your collectd.conf like so:
+Assuming your collector is running on localhost port 1080, edit your collectd.conf like so:
 
 ```apache
 <Plugin write_http>
