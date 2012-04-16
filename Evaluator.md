@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ **Evaluator**
 
-The **evaluator** is a server that runs by default on port 1081. Evaluators compute metrics and stream events to clients on request, and are typically used to drive time-series visualizations and alerts. The evaluator reads events from Cube's [Mongo database](Storage) and caches computed metrics in capped collections.
+The **evaluator** is a server that runs by default on port 1081. Evaluators compute [metrics](Metrics) and stream [events](Events) to clients on request, and are typically used to drive time-series visualizations and alerts. The evaluator reads events from Cube's [Mongo database](Storage) and caches computed metrics in capped collections.
 
 <a href="#wiki-event_get" name="event_get">#</a> **/1.0/event/get**
 
