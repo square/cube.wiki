@@ -1,4 +1,4 @@
-> [Wiki](Home) ▸ [[API Reference]] ▸ **Collectd**
+> [Wiki](Home) ▸ [[API Reference]] ▸ [[Collector]] ▸ **Collectd**
 
 Cube's [[Collector]] supports integration with [collectd](http://collectd.org/), a popular tool for monitoring systems and collecting statistics. Assuming your collector is running on localhost with the default port 1080, edit your collectd.conf like so:
 
