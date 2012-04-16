@@ -10,7 +10,9 @@
 * Automatic retry on error for emitters, collectors and evaluator.
 * More precise metric invalidation to greatly improve performance.
 * Replace dashboard builder with static file server.
-* Event stream delay can be customized.
+* Removed (buggy) `group` operator.
+* WebSocket endpoints report end event when all results have been sent for a given query.
+* Event stream delay can be customized (useful if there is lag collecting events, e.g., via replication).
 * MongoDB authentication.
 * Bug fixes.
 
