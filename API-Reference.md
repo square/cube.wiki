@@ -15,6 +15,24 @@ The Evaluator is a server that runs (by default) on port 1081.
 * /1.0/metric/get - query metrics.
 * /1.0/types/get - query known event types.
 
+## [[Events]]
+
+* event.type - the event type (such as "request"); typically singular, of the form /[a-z_][a-zA-Z0-9_]*/.
+* event.time - the event time in ISO 8601 format, UTC.
+* event.data - optional; additional event data to store.
+* event.id - optional; a unique identifier for the event, so it can be updated later.
+
+## [[Metrics]]
+
+* value.time - the metric value time in ISO 8601 format, UTC.
+* value.value - the computed metric value; may be undefined with missing data.
+* value.id - optional; a unique identifier for multiplexing metric requests.
+
+## [[Queries]]
+
+* metric expression - an expression for computing metric values from grouped events.
+* event expression - a subset of a metric expression for querying events.
+
 ## [[Storage]]
 
 Cube stores events in MongoDB. You can access that data directly, if you like.
