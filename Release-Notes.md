@@ -1,4 +1,4 @@
-## [0.2.0](/square/cube/compare/v0.1.0...0.2.0) - Under Development
+## <a href="#wiki-0.2.0" name="0.2.0">#</a> 0.2.0 - Under Development
 
 * /types endpoint for querying known event types.
 * Create event and metric collections automatically.
@@ -16,7 +16,7 @@
 * MongoDB authentication.
 * Bug fixes.
 
-## [0.1.0](/square/cube/compare/v0.0.1...v0.1.0) - January 18, 2012
+## <a href="#wiki-0.1.0" name="0.1.0">#</a> 0.1.0 - January 18, 2012
 
 * HTTP GET for metrics.
 * 20-second tier.
@@ -26,6 +26,6 @@
 * Update WebSockets to [RFC 6455](http://tools.ietf.org/html/rfc6455).
 * Bug fixes.
 
-## [0.0.1](/square/cube/commits/v0.0.1) - September 15, 2011
+## <a href="#wiki-0.0.1" name="0.0.1">#</a> 0.0.1 - September 15, 2011
 
 First release.
