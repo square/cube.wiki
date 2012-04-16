@@ -49,20 +49,47 @@ max(collectd(load.shortterm)
     .eq(host, 'localhost'))
 ```
 
-If the type and plugin have the same name (as "load" above), Cube simplifies the structure by collapsing the type map into the plugin map. In contrast, if the type and plugin have different names, then a nested object is generated. This object may have multiple values, if the plugin has multiple data sources:
+If the type and plugin have the same name (as "load" above), Cube simplifies the structure by collapsing the type map into the plugin map. In contrast, if the type and plugin have different names, then a nested object is generated. This object may have multiple values, if the plugin has multiple data sources. For example, the interface plugin generates data with `rx` and `tx` values:
 
 ```js
-{"host": "localhost", "interface": {"if_octets": {"rx": 104, "tx": 66}}, "plugin": "en1"}
-{"host": "localhost", "disk": {"disk_ops": {"read": 0, "write": 13}}, "plugin": "14-0"}
+{
+  "host": "localhost",
+  "plugin": "en1",
+  "interface": {
+    "if_octets": {
+      "rx": 104,
+      "tx": 66
+    }
+  }
+}
+```
+
+Likewise the disk plugin generates `read` and `write` values:
+
+```js
+{
+  "host": "localhost",
+  "plugin": "14-0",
+  "disk": {
+    "disk_ops": {
+      "read": 0,
+      "write": 13
+    }
+  }
+}
 ```
 
 If only a single value is reported, the value is stored as a single value rather than a map of values. The memory plugin behaves this way (and also has a matching plugin and type name), resulting in the simplest event structure:
 
 ```js
-{"host": "localhost", "memory": 1036500000, "type": "inactive"}
+{
+  "host": "localhost",
+  "type": "inactive",
+  "memory": 1036500000
+}
 ```
 
-If a collectd plugin has multiple instances, then it will generate multiple events per interval. For example, the df plugin has a plugin instance for each disk and a type instance for each category of usage. Rather than one event every ten seconds, this plugin might generate six or more:
+If a collectd plugin has multiple instances, then it will generate multiple events per interval. For example, the df plugin has an instance for each disk and a type instance for each category of usage. Rather than one event every ten seconds, this plugin might generate six or more:
 
 ```js
 {"host": "localhost", "df": {"df_complex": 187904}, "plugin": "dev", "type": "used"}
@@ -73,7 +100,7 @@ If a collectd plugin has multiple instances, then it will generate multiple even
 {"host": "localhost", "df": {"df_complex": 126652000000}, "plugin": "root", "type": "free"}
 ```
 
-To look at disk usage for localhost's root partition, say:
+To look at disk usage for localhost's root partition, use the `eq` filter to restrict which events are selected:
 
 ```
 max(collectd(df.df_complex)
@@ -82,7 +109,7 @@ max(collectd(df.df_complex)
     .eq(type, 'used'))
 ```
 
-Note that the reduce (max, here) has little effect on the 10-second interval because we only expect one event per interval. However, for larger intervals, the reduce is similar to Graphite's summarize method: the above would return the maximum value across all events in the same time interval. This is useful for "worst-case" analysis; consider using median for "normal-case".
+Note that the reduce (`max`, here) has little effect on the 10-second interval because we only expect one event per interval. However, for larger intervals, the reduce is similar to Graphite's summarize method: the above would return the maximum value across all events in the same time interval. This is useful for "worst-case" analysis; consider using `median` for "normal-case".
 
 To convert disk usage to a ratio, divide `used` by `used + free`. However, since these values are reported as separate events, we must compute metrics for each, and then divide them (rather than divide properties on a single event):
 
