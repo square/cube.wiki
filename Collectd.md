@@ -1,4 +1,6 @@
-Assuming your collector is running on localhost port 1080, edit your collectd.conf like so:
+> [Wiki](Home) ▸ [[API Reference]] ▸ **Collectd**
+
+Cube's [[Collector]] supports integration with [collectd](http://collectd.org/), a popular tool for monitoring systems and collecting statistics. Assuming your collector is running on localhost with the default port 1080, edit your collectd.conf like so:
 
 ```apache
 <Plugin write_http>
@@ -8,7 +10,13 @@ Assuming your collector is running on localhost port 1080, edit your collectd.co
 </Plugin>
 ```
 
-Also, make sure you have `LoadPlugin write_http` enabled. You may also want to disable some of the other plugins with the default configuration, such as network.
+You'll also need to enable the write_http plugin:
+
+```apache
+LoadPlugin write_http
+```
+
+If you want help installing collectd, see the [download page](http://collectd.org/download.shtml). On Mac OS X, collectd can be installed via [Homebrew](http://mxcl.github.com/homebrew/) as `brew install collectd`. To find where collectd stores its configuration file, run `collectd --version`. You may want to disable some of the other plugins with the default configuration, such as network.
 
 The generic structure of a collectd event is:
 
@@ -145,5 +153,5 @@ For "derive" type data, collectd reports monotonically increasing values. For ex
 
 To read more about how collectd reports values, see:
 
-<http://collectd.org/wiki/index.php/Value_list_t>
-<http://collectd.org/wiki/index.php/Naming_schema>
+* <http://collectd.org/wiki/index.php/Value_list_t>
+* <http://collectd.org/wiki/index.php/Naming_schema>
