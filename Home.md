@@ -1,13 +1,13 @@
 ## Documentation
 
+* [[Release Notes]]
 * [[Query Syntax]]
 * [Collectd Integration](wiki/Collectd)
 * [[POST Emitter using Curl]]
 
-More coming soon!
-
 ## Support
 
+* [Stack Overflow](http://stackoverflow.com/questions/tagged/square-cube)
 * [cube-user](http://groups.google.com/group/cube-user)
 
 ## For Internal Use Only
