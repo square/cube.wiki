@@ -34,15 +34,10 @@ Metrics are how you analyze events; group and reduce.
 
 ## [[Queries]]
 
-* metric expression - an expression for computing metric values from grouped events.
-* event expression - a subset of a metric expression for querying events.
+The evaluator supports two different types of queries for finding events and computing metrics.
 
-## [[Storage]]
-
-Cube stores events in MongoDB. You can access that data directly, if you like.
-
-* events - a collection for storing events.
-* metrics - a (typically capped) collection for caching computed metrics.
+* [metric expression](Queries) - an expression for computing metric values from grouped events.
+* [event expression](Queries) - a subset of a metric expression for querying events.
 
 ## [[Emitter]]
 
