@@ -1,8 +1,10 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ **Queries**
 
+## Metric Expressions
+
 The general form of a metric query is: *reduce(type(value).filter(field, literal))*.
 
-The *type* is an event type, as specified in the `type` field in events emitted to collectors. For example, it might be "request" or "random".
+The *type* is an event type, as specified in the `type` field in [events](Events) emitted to [collectors](Collector). For example, it might be "request" or "random".
 
 The *value* is optional; if not specified, the value derived from each event is 1. If a *value* is specified, it is either a field or an arithmetic expression that may include fields and numbers. This value is then fed to the reduces. For example, if request events have a duration field, you can feed that to a reduce as *request(duration)*. Likewise, you can use simple arithmetic operators such as *payment(cents / 100)*. We plan on adding support for conditional expressions and simple mathematical transforms (*e.g.*, log, sqrt, abs, exp).
 
@@ -25,7 +27,16 @@ The available *filter* functions are:
 * ge - greater than or equal to.
 * ne - not equal to.
 * re - regular expression.
+* in - one of an array of values (e.g., `in(foo, [1, 2, 3])`).
 
 If a filter is tested against an array, the filter will return true (include the event) if *any* element in the array passes the filter. Filters are tested against *literal* values, such as strings, numbers and booleans. Cube may allow testing of compound values in the future (arithmetic expressions on data fields, similar to how the event’s value is derived); note, however, that these filters would not be indexable. Multiple filters can be chained together, such as *sum(request.ge(duration, 250).lt(duration, 500))*.
 
-The full query grammar is in [metric-expression.peg](/square/cube/tree/master/lib/cube/server/metric-expression.peg#L106).
+The full query grammar is in [metric-expression.peg](/square/cube/tree/master/lib/cube/server/metric-expression.peg).
+
+## Event Expressions
+
+Event expressions are similar to metric expressions, but used for querying events rather than computing metrics. See the evaluator's [event/get](Evaluator#wiki-event_get) endpoint, for example.
+
+The general form of an event query is: *type(value1, value2…).filter(field, literal)*.
+
+The values (*value1*, *value2*, etc.) are optional; if you don't specify any values, then only the event time is returned. For example, the expression `request` will match all requests, and only return the "time" property.
