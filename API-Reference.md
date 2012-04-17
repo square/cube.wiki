@@ -43,10 +43,10 @@ The evaluator supports two different types of queries for finding events and com
 
 Cube provides a JavaScript WebSockets client for posting events to a collector.
 
-* cube.emitter - construct a new emitter.
-* emitter.open - connect to the Collector at the specified host and port.
-* emitter.send - send a single event.
-* emitter.close - close the connection, once all events have been sent.
+* [cube.emitter](Emitter) - construct a new emitter.
+* [emitter.open](Emitter) - connect to the Collector at the specified host and port.
+* [emitter.send](Emitter) - send a single event.
+* [emitter.close](Emitter) - close the connection, once all events have been sent.
 
 ## [[Meta]]
 
