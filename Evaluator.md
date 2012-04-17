@@ -4,7 +4,7 @@
 
 <a href="#wiki-event_get" name="event_get">#</a> **/1.0/event/get**
 
-Request events from Cube. The endpoint supports both HTTP GET and WebSockets. For HTTP, the supported query parameters are as follows:
+Request events from Cube. The endpoint supports both HTTP GET and WebSockets. For HTTP, the supported query parameters are:
 
 * expression - an [event expression](Queries#wiki-event) specifying the desired events.
 * start - the start date for events, inclusive, ISO 8601; defaults to UNIX epoch.
