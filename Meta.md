@@ -18,7 +18,7 @@ Any requests sent to evaluators and collectors are logged as "cube_request" even
 }
 ```
 
-Likewise, a client POSTing an event to the collector:
+Likewise, a client POSTing events to the collector:
 
 ```js
 {
