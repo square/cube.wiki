@@ -82,10 +82,6 @@ If a filter is tested against an array, the filter will return true (*i.e.*, mat
 
 ## Event Expressions
 
-Event expressions are similar to metric expressions, but used for querying events rather than computing metrics. See the evaluator's [event/get](Evaluator#wiki-event_get) endpoint, for example.
-
-The general form of an event query is: *type(value1, value2…).filter(field, literal)*.
-
-The values (*value1*, *value2*, etc.) are optional; if you don't specify any values, then only the event time is returned. For example, the expression `request` will match all requests, and only return the "time" property.
+Event expressions are similar to metric expressions, but used for querying events rather than computing metrics. Event expressions are used with the evaluator's [event/get](Evaluator#wiki-event_get) endpoint, for example. The general form of an event query is: *type(value1, value2…).filter(field, literal)*. The values (*value1*, *value2*, etc.) are optional; if you don't specify any values, then only the event time is returned. For example, the expression `request` will match all requests, and only return the "time" property.
 
 The full query grammar is in [event-expression.peg](/square/cube/tree/master/lib/cube/server/event-expression.peg).
