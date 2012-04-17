@@ -50,5 +50,5 @@ Cube provides a JavaScript WebSockets client for posting events to a collector.
 
 ## [[Meta]]
 
-* cube_request - a built-in event that records requests sent to Cube's endpoints.
-* cube_compute - a built-in event that records information about Cube's work computing metric.
+* [cube_request](Meta) - a built-in event that records requests sent to Cube's endpoints.
+* [cube_compute](Meta) - a built-in event that records information about Cube's work computing metric.
