@@ -17,18 +17,20 @@ The Evaluator is a server that runs (by default) on port 1081.
 
 ## [[Events]]
 
-Time-stamped events are how you get data into Cube. Later, you'll use them to compute metrics.
+Time-stamped events are how you get data into Cube.
 
-* event.type - a name for grouping related events (such as "request").
-* event.time - the event time in ISO 8601 format, UTC.
-* event.id - an optional unique identifier for replacing events.
-* event.data - an optional JSON blob for storing additional data with events.
+* [event.type](Events) - a name for grouping related events (such as "request").
+* [event.time](Events) - the event time in ISO 8601 format, UTC.
+* [event.id](Events) - an optional unique identifier for replacing events.
+* [event.data](Events) - an optional JSON blob for storing additional data with events.
 
 ## [[Metrics]]
 
-* value.time - the metric value time in ISO 8601 format, UTC.
-* value.value - the computed metric value; may be undefined with missing data.
-* value.id - optional; a unique identifier for multiplexing metric requests.
+Metrics are how you analyze events; group and reduce.
+
+* [metric.time](Metrics) - the metric value time in ISO 8601 format, UTC.
+* [metric.value](Metrics) - the computed metric value; may be undefined with missing data.
+* [metric.id](Metrics) - optional; a unique identifier for multiplexing metric requests.
 
 ## [[Queries]]
 
