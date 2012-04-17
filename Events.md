@@ -57,6 +57,8 @@ The `data` field stores arbitrary JSON that you wish to associated with the even
 }
 ```
 
+Note that Mongo is generally more efficient if you use short property names. Perhaps in the future it'd be nice if Mongo (or an alternative datastore) could detect repeated properties across events and store them symbolically.
+
 ## Internal Storage
 
 Internally, events are transformed slightly for more efficient representation. The above "request" event is represented in the Mongo `request_events` collection as:
