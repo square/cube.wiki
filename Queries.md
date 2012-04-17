@@ -4,7 +4,7 @@ The [evaluator](Evaluator) supports two different types of queries. One for [eve
 
 ## Metric Expressions
 
-The simplest type of metric expression is *reduce(type)*, where *reduce* is a reduce function, and *type* is an event type. The *type* must match the `type` field in [events](Events) emitted to [collectors](Collector). For example, it might be "request" to count requests:
+The simplest type of metric expression is *reduce(type)*, where *reduce* is a reduce function, and *type* is an event type. The *type* must match the `type` field in [events](Events) emitted to [collectors](Collector). To count the number of "request" events:
 
 ```js
 sum(request)
