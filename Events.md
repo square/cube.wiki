@@ -1,3 +1,5 @@
+> [Wiki](Home) ▸ [[API Reference]] ▸ [[Collector]] ▸ **Events**
+
 # Events
 
 When you send events to Cube, two fields are required:
