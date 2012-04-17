@@ -15,6 +15,13 @@ The Evaluator is a server that runs (by default) on port 1081.
 * [/1.0/metric/get](Evaluator#wiki-metric_get) - query metrics.
 * [/1.0/types/get](Evaluator#wiki-types_get) - query known event types.
 
+## [[Events]]
+
+* event.type -
+* event.id -
+* event.time -
+* event.data -
+
 ## [[Metrics]]
 
 * value.time - the metric value time in ISO 8601 format, UTC.
