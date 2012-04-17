@@ -17,10 +17,12 @@ The Evaluator is a server that runs (by default) on port 1081.
 
 ## [[Events]]
 
-* event.type -
-* event.id -
-* event.time -
-* event.data -
+Time-stamped events are how you get data into Cube. Later, you'll use them to compute metrics.
+
+* event.type - a name for grouping related events (such as "request").
+* event.time - the event time in ISO 8601 format, UTC.
+* event.id - an optional unique identifier for replacing events.
+* event.data - an optional JSON blob for storing additional data with events.
 
 ## [[Metrics]]
 
