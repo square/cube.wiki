@@ -70,9 +70,7 @@ node bin/collector.js &
 node bin/evaluator.js &
 ```
 
-You can now connect to localhost:1080 for the collector, and localhost:1081 for the evaluator. You can visit <http://localhost:1081/> in your browser to see the default dashboard. Cube is tested mostly on Chrome, but should run in Firefox, Safari and IE9.
-
-You can send events to the collector using WebSockets or HTTP. For WebSockets, connect to `ws://localhost:1080/1.0/event/put`. Cube supports WebSockets [RFC 6455](http://tools.ietf.org/html/rfc6455) as well as the older draft-76; however, support for the latter will likely be removed in the future when the standard stabilizes. Once connected, send events one-at-a-time, each in their own text frame. To send events over HTTP, post a JSON array of the event objects to `http://localhost:1080/1.0/event/put`.
+You can now connect to localhost:1080 for the [collector](Collector), and localhost:1081 for the [evaluator](Evaluator). You can visit <http://localhost:1081/> in your browser to see the default dashboard. Cube is tested mostly on Chrome, but should run in Firefox, Safari and IE9.
 
 If you just want some data in order to play around with the dashboard, run the random data emitter:
 
