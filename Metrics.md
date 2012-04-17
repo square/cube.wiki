@@ -55,3 +55,21 @@ socket.onmessage = function(message) {
 ```
 
 Of course, you may find it simpler to just open multiple WebSockets, rather than multiplex.
+
+## Internal Storage
+
+Cached metrics for are typically stored in capped collections; by default, Cube creates a 10M capped collection for each event type. Metrics are indexed by expression, time, and resolution. In addition, the "i" (*invalid*) flag records whether a cached metric has been invalidated by the collector; these invalidated metrics are ignored by the evaluator, causing metrics to be recomputed when new events arrive.
+
+```js
+{
+  "_id" : {
+    "e": "sum(cube_request)",
+    "l": 10000,
+    "t": ISODate("2012-04-15T18:25:30Z")
+  },
+  "i": false,
+  "v": 4
+}
+```
+
+To save space, Cube does not cache metrics with falsey values (zero, undefined or NaN). With sporadic events, this can trigger multiple queries for events; however, since queries are indexed by time, it is relatively fast to detect zero results for a particular time range.
