@@ -118,6 +118,12 @@ socket.onmessage = function(message) {
 };
 ```
 
+## Static Files
+
+The evaluator also provides static file serving by default, via [node-static](/cloudhead/node-static). Any files you put in the `static` directory will be served by the evaluator. This is a convenient place to put dashboards that you write for visualizing data from Cube!
+
+The evaluator sets the [Access-Control-Allow-Origin](http://www.w3.org/TR/cors/) header to "*". Therefore, you can communicate with the evaluator from any server. If you want to write a point-and-click dashboard constructor on top of Cube, you can write that as a separate server; there's no need to integrate it directly with Cube. This is particularly nice if you want to integrate metrics from multiple back-ends (say, [Splunk](http://www.splunk.com/) and [Graphite](http://graphite.wikidot.com/)).
+
 ## Configuration
 
 When constructing a `cube.server`, you may specify a configuration object that controls its behavior. The default configuration is as follows:
