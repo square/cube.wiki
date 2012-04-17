@@ -1,3 +1,5 @@
+> [Wiki](Home) ▸ [[API Reference]] ▸ **Queries**
+
 The general form of a metric query is: *reduce(type(value).filter(field, literal))*.
 
 The *type* is an event type, as specified in the `type` field in events emitted to collectors. For example, it might be "request" or "random".
