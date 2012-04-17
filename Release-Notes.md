@@ -4,6 +4,7 @@
 * Create event and metric collections automatically.
 * HTTP GET for events, with more powerful parameters (e.g., ?limit=1 for most recent).
 * Meta events for logging: cube_request and cube_compute.
+* Event streaming now shares polling loops across clients for greater efficiency.
 * Vastly improved collectd integration (better event representation, faster, 5.0.2 support).
 * Replace 20-second tier with 10-second tier; remove week and year tiers.
 * Serialized metric computation by event type (avoids redundant computation).
