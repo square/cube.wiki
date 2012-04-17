@@ -68,43 +68,6 @@ socket.onerror = function(error) {
 
 See [[Collectd]].
 
-## Events
-
-When you send events to Cube, two fields are required:
-
-* type - a name for grouping events (such as "request"); typically singular, of the form [a-z\_][a-zA-Z0-9\_]*.
-* time - the event time in ISO 8601 format, UTC.
-
-The *type* determines the name of the underlying collection the the Mongo database. For example, if you send an event of type "request", then Cube will store the event in the collection "request_events", and store the associated metrics in the collection "request_metrics". These collections and the necessary associated indexes will be created automatically, if they do not already exists.
-
-While it is possible to use a single event type for all events you send to Cube, it's a good idea to use descriptive event types. By storing events in separate collections, you can create custom indexes for those events, and you can control the size of the associated metrics cache. By default, the only index on the events table is by time (`{t: 1}`). If you frequently perform queries using a particular data field, then you should add an index to Cube's backing Mongo database. For example, if you frequently query "request" events by the field "path", then create an index on path and time: `{"d.path": 1, t: 1}`. This will greatly improve the performance of finding events for a particular path within a given time range.
-
-Events may also include two optional fields:
-
-* id - a unique identifier, for replacing existing events.
-* data - a data object, for storing additional event data.
-
-By specifying an `id`, you allow Cube to replace a previous event with new data. (Note: the new event must have the same time as the old event; otherwise, Cube will only invalidate the metrics associated with the new time.) The `data` field stores arbitrary JSON that you wish to associated with the event. Typically this is an object that contains a set of key-value pairs; however, you can store any JSON data, such as numbers, strings, booleans, arrays, nested objects, etc. Currently, Cube restricts the property names you can use when storing events: names must be of the form [a-zA-Z\_][a-zA-Z0-9\_$].
-
-Internally, events are transformed slightly for more efficient representation. The above "request" event is represented in the Mongo `request_events` collection as:
-
-```js
-{
-  "_id" : ObjectId("47cc67093475061e3d95369d"),
-  "t": ISODate("2011-09-12T21:33:12Z"),
-  "d": {
-    "host": "web14",
-    "path": "/search",
-    "query": {
-      "q": "flowers"
-    },
-    "duration_ms": 241,
-    "status": 200,
-    "user_agent": "Chrome/13.0.782.112"
-  }
-}
-```
-
 ## Configuration
 
 When constructing a `cube.server`, you may specify a configuration object that controls its behavior. The default configuration is as follows:
