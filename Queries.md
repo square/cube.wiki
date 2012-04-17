@@ -63,6 +63,8 @@ The available *reduce* functions are:
 * median
 * distinct
 
+The sum, min and max reducers are *pyramidal*, in that they can be computed from aggregate metrics at the lower tier. For example, if you request an hourly sum, Cube will add together cached five-minute sums, if available. Pyramidal reducers are therefore typically much faster than median and distinct.
+
 ### Filters
 
 The available *filter* functions are:
