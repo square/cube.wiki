@@ -10,7 +10,7 @@ The simplest type of metric expression is *reduce(type)*, where *reduce* is a re
 sum(request)
 ```
 
-In this case, the subexpression `request` matches all request events. But you can filter those events to only requests of interest, say only requests to "/account" from Chrome browsers:
+In this case, the subexpression `request` matches all request events. You can filter those events to only requests of interest, say only requests to "/account" from Chrome browsers:
 
 ```js
 sum(request.eq(path, "/account").re(user_agent, "^Chrome/"))
