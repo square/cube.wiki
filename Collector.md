@@ -72,7 +72,7 @@ See [[Collectd]].
 
 ## Configuration
 
-When constructing a `cube.server`, you may specify a configuration object that controls its behavior. The default configuration is as follows:
+When constructing a `cube.server` (or running the default `bin/collector`), you may specify a configuration object that controls its behavior. The default configuration is as follows:
 
 ```js
 {
