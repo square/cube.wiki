@@ -61,11 +61,11 @@ Cube supports five metric resolutions:
 
 For example, to get the number of "cube_request" events in the last minute, say:
 
-<http://localhost:1081/1.0/metric?expression=sum(cube_request)&step=6e4&limit=1>
+[[http://localhost:1081/1.0/metric?expression=sum(cube_request)&step=6e4&limit=1]]
 
 To see all the requests on April 16, 2012 between 4:00 PM and 5:00 PM UTC, say:
 
-<http://localhost:1081/1.0/metric?expression=sum(cube_request)&start=2012-04-16T16:00Z&stop=2012-04-16T17:00Z&step=6e4>
+[[http://localhost:1081/1.0/metric?expression=sum(cube_request)&start=2012-04-16T16:00Z&stop=2012-04-16T17:00Z&step=6e4]]
 
 If the request is successful, the endpoint returns a status 200 and an array of JSON-encoded [metric values](Metrics). If the request fails, a status 400 is returned with "{error: *message*}", where *message* is a description of what went wrong.
 
