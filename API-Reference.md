@@ -2,14 +2,14 @@
 
 ## [[Collector]]
 
-The Collector is a server that runs (by default) on port 1080.
+Collectors receive events from emitters and save them to Cube's Mongo database.
 
 * [/1.0/event/put](Collector#wiki-event_put) - post events.
 * [/collectd](Collector#wiki-collectd) - receive events from collectd.
 
 ## [[Evaluator]]
 
-The Evaluator is a server that runs (by default) on port 1081.
+Evaluators compute metrics and stream events to clients.
 
 * [/1.0/event/get](Evaluator#wiki-event_get) - query events.
 * [/1.0/metric/get](Evaluator#wiki-metric_get) - query metrics.
