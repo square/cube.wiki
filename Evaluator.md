@@ -13,11 +13,11 @@ Request events from Cube. The endpoint supports both HTTP GET and WebSockets. Fo
 
 For example, to get the time and IP address of the most recent "cube_request" event, say:
 
-<http://localhost:1081/1.0/event?expression=cube_request(ip)&limit=1>
+[[http://localhost:1081/1.0/event?expression=cube_request(ip)&limit=1]]
 
 To see all the requests to this endpoint on April 16, 2012, say:
 
-<http://localhost:1081/1.0/event?expression=cube_request.eq(path,'/1.0/event')&start=2012-04-16&stop=2012-04-17>
+[[http://localhost:1081/1.0/event?expression=cube_request.eq(path,'/1.0/event')&start=2012-04-16&stop=2012-04-17]]
 
 If the request is successful, the endpoint returns a status 200 and an array of JSON-encoded events. If the request fails, a status 400 is returned with "{error: *message*}", where *message* is a description of what went wrong.
 
