@@ -4,9 +4,52 @@ The [evaluator](Evaluator) supports two different types of queries. One for [eve
 
 ## Metric Expressions
 
-The general form of a metric query is: *reduce(type(value).filter(field, literal))*.
+The simplest type of metric expression is *reduce(type)*, where *reduce* is a reduce function, and *type* is an event type. For example, you might count "request" events:
 
-You can also construct compound metrics using simple arithmetic. For example, to `sum(foo) + sum(bar)` counts both "foo" and "bar" events. Cube also supports simple constant metrics, such as `42`; these can be combined with other metrics. For example, `sum(foo(.1))` and `sum(foo) / 10` are equivalent.
+```js
+sum(request)
+```
+
+In this case, the subexpression `request` matches all request events. But you can filter those events to only requests of interest, say only requests to "/account" from Chrome browsers:
+
+```js
+sum(request.eq(path, "/account").re(user_agent, "^Chrome/"))`
+```
+
+The `eq` filter requires an exact match, while the `re` filter applies a [regular expression](http://www.mongodb.org/display/DOCS/Advanced+Queries#AdvancedQueries-RegularExpressions).
+
+A reduce function, such as `sum`, takes an array of values as input. To count events, each event is given the default value of 1 and then passed to sum. You can specify the value to sum for each event explicitly:
+
+```js
+sum(request(1))
+```
+
+More commonly, this is used to access a particular value from the event's data, and use that to reduce. For example, you can sum the duration for all requests for a [load](http://en.wikipedia.org/wiki/Load_(computing\))-type metric:
+
+```js
+sum(request(duration))
+```
+
+This can be combined with filters, so as to sum the duration for only requests whose path is "/account":
+
+```js
+sum(request(duration).eq(path, "/account"))
+```
+
+More elaborate expressions are possible as well. Note that you can combine constants with data accessors:
+
+```js
+sum(foo(i * j - 2)) // do some arithmetic on foo.i, foo.j
+sum(foo(i[0])) // access an array's first element
+```
+
+You can even construct compound metrics using simple arithmetic. For example, to compute the average duration for requests:
+
+```
+sum(request(duration)) / sum(request)
+```
+
+Cube also supports simple constant metrics, such as `42`; these can be combined with other metrics. For example, `sum(foo(.1))` and `sum(foo) / 10` are equivalent.
 
 The *type* is an event type, as specified in the `type` field in [events](Events) emitted to [collectors](Collector). For example, it might be "request" or "random".
 
