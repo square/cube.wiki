@@ -1,7 +1,5 @@
 > [Wiki](Home) ▸ [[API Reference]] ▸ [[Evaluator]] ▸ **Metrics**
 
-# Metrics
-
 Metrics are a way of identifying events of interest, grouping them into bins, and reducing them to a single value. For example, given a set of "request" events, you might want to compute the number of requests in each five-minute interval over the last week. This metric, `sum(request)` tells you the rate of requests over time. For more details on how to define metrics, see the documentation on [metric expressions](Queries).
 
 Metrics are computed by the [evaluator](Evaluator), via the [metric/get](Evaluator#wiki-metric_get) endpoint. This endpoint returns an array of JSON-encoded metric values, which have two required properties:
