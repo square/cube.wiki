@@ -70,7 +70,7 @@ node bin/collector.js &
 node bin/evaluator.js &
 ```
 
-You can now connect to localhost:1080 for the [collector](Collector), and localhost:1081 for the [evaluator](Evaluator). You can visit <http://localhost:1081/> in your browser to see the default dashboard. Cube is tested mostly on Chrome, but should run in Firefox, Safari and IE9.
+You can now connect to localhost:1080 for the [collector](Collector), and localhost:1081 for the [evaluator](Evaluator). You can visit <http://localhost:1081/> in your browser to see the default dashboard.
 
 If you just want some data in order to play around with the dashboard, run the random data emitter:
 
