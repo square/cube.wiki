@@ -2,6 +2,8 @@
 
 # Events
 
+In essence, Cube is a structured logging system. Events are time-stamped JSON blobs that you can query later to compute metrics. Provided you have the capacity to store all these events, this approach can be much more powerful than precomputing aggregate metrics. For example, by logging the latency of individual requests to a website, you can compute latency histograms and quantiles across arbitrary groups of requests, giving you a much better sense (the full multimodal distribution) of your website's performance.
+
 When you send events to Cube, two fields are required:
 
 * type - a name for grouping events (such as "request"); typically singular, of the form [a-z\_][a-zA-Z0-9\_]*.
