@@ -25,7 +25,20 @@ Events may also include two optional fields:
 * id - a unique identifier, for replacing existing events.
 * data - a data object, for storing additional event data.
 
-By specifying an `id`, you allow Cube to replace a previous event with new data. (Note: the new event must have the same time as the old event; otherwise, Cube will only invalidate the metrics associated with the new time.) The `data` field stores arbitrary JSON that you wish to associated with the event. Typically this is an object that contains a set of key-value pairs; however, you can store any JSON data, such as numbers, strings, booleans, arrays, nested objects, etc. Currently, Cube restricts the property names you can use when storing events: names must be of the form [a-zA-Z\_][a-zA-Z0-9\_$].
+By specifying an `id`, you allow Cube to replace a previous event with new data. (Note: the new event must have the same time as the old event; otherwise, Cube will only invalidate the metrics associated with the new time.) Unique identifiers are often used when replicating data from another data source (such as a SQL database). The ID can be any JSON object, but is most commonly an integer. For example:
+
+```js
+{
+  "type": "request",
+  "time": "2011-09-12T21:33:12Z",
+  "id": 42,
+  "data": {
+    "duration_ms": 241
+  }
+}
+```
+
+The `data` field stores arbitrary JSON that you wish to associated with the event. Typically this is an object that contains a set of key-value pairs; however, you can store any JSON data, such as numbers, strings, booleans, arrays, nested objects, etc. Currently, Cube restricts the property names you can use when storing events: names must be of the form [a-zA-Z\_][a-zA-Z0-9\_$].
 
 ```js
 {
