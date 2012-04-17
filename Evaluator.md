@@ -126,7 +126,7 @@ The evaluator sets the [Access-Control-Allow-Origin](http://www.w3.org/TR/cors/)
 
 ## Configuration
 
-When constructing a `cube.server`, you may specify a configuration object that controls its behavior. The default configuration is as follows:
+When constructing a `cube.server` (or running the default `bin/evaluator`), you may specify a configuration object that controls its behavior. The default configuration is as follows:
 
 ```js
 {
