@@ -1,4 +1,6 @@
-> [Wiki](Home) ▸ [[API Reference]] ▸ **Queries**
+> [Wiki](Home) ▸ [[API Reference]] ▸ [[Evaluator]] ▸ **Queries**
+
+The [evaluator](Evaluator) supports two different types of queries. One for [events](Events) and one for [metrics](Metrics).
 
 ## Metric Expressions
 
