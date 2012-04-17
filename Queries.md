@@ -4,7 +4,7 @@ The [evaluator](Evaluator) supports two different types of queries. One for [eve
 
 ## Metric Expressions
 
-The simplest type of metric expression is *reduce(type)*, where *reduce* is a reduce function, and *type* is an event type. For example, you might count "request" events:
+The simplest type of metric expression is *reduce(type)*, where *reduce* is a reduce function, and *type* is an event type. The *type* must match the `type` field in [events](Events) emitted to [collectors](Collector). For example, it might be "request" to count requests:
 
 ```js
 sum(request)
@@ -16,15 +16,15 @@ In this case, the subexpression `request` matches all request events. You can fi
 sum(request.eq(path, "/account").re(user_agent, "^Chrome/"))
 ```
 
-The `eq` filter requires an exact match, while the `re` filter applies a [regular expression](http://www.mongodb.org/display/DOCS/Advanced+Queries#AdvancedQueries-RegularExpressions).
+The `eq` filter requires an exact match, while the `re` filter applies a [regular expression](http://www.mongodb.org/display/DOCS/Advanced+Queries#AdvancedQueries-RegularExpressions). The filter is applied to a *field* on the event's data object. A field can be a simple identifier such as *duration*, or a nested field such as *foo.bar.baz*; likewise, you can reference array elements such as *location[0]*. See the MongoDB documentation for more examples of referencing [embedded fields](http://www.mongodb.org/display/DOCS/Advanced+Queries#AdvancedQueries-ValueinanEmbeddedObject).
 
-A reduce function, such as `sum`, takes an array of values as input. To count events, each event is given the default value of 1 and then passed to sum. You can specify the value to sum for each event explicitly:
+A reduce function, such as `sum`, takes an array of values as input. To count events, you can use the default value of 1, and reduce via sum. You can also specify the value for each event explicitly via parentheses:
 
 ```js
 sum(request(1))
 ```
 
-More commonly, this is used to access a particular value from the event's data, and use that to reduce. For example, you can sum the duration for all requests for a [load](http://en.wikipedia.org/wiki/Load_(computing\))-type metric:
+Thus, the *value* is optional; if not specified, the value derived from each event is 1. If a *value* is specified, it is either a field or an arithmetic expression that may include fields and numbers. This value is then fed to the reduces. For example, if request events have a duration field, you can feed that to a reduce as *request(duration)* for a [load](http://en.wikipedia.org/wiki/Load_(computing\))-type metric:
 
 ```js
 sum(request(duration))
@@ -36,26 +36,24 @@ This can be combined with filters, so as to sum the duration for only requests w
 sum(request(duration).eq(path, "/account"))
 ```
 
-More elaborate expressions are possible as well. Note that you can combine constants with data accessors:
+You can use simple arithmetic operators on values as well. Note that you can combine constants with data accessors:
 
 ```js
 sum(foo(i * j - 2)) // do some arithmetic on foo.i, foo.j
 sum(foo(i[0])) // access an array's first element
 ```
 
-You can even construct compound metrics using simple arithmetic. For example, to compute the average duration for requests:
+You can even construct compound metrics using similar arithmetic. For example, to compute the average duration for requests:
 
 ```
 sum(request(duration)) / sum(request)
 ```
 
-Cube also supports simple constant metrics, such as `42`; these can be combined with other metrics. For example, `sum(foo(.1))` and `sum(foo) / 10` are equivalent.
+Cube supports constant metrics, such as `42`, that can be combined with other metrics. For example, `sum(foo(.1))` and `sum(foo) / 10` are equivalent.
 
-The *type* is an event type, as specified in the `type` field in [events](Events) emitted to [collectors](Collector). For example, it might be "request" or "random".
+The full query grammar is in [metric-expression.peg](/square/cube/tree/master/lib/cube/server/metric-expression.peg).
 
-The *value* is optional; if not specified, the value derived from each event is 1. If a *value* is specified, it is either a field or an arithmetic expression that may include fields and numbers. This value is then fed to the reduces. For example, if request events have a duration field, you can feed that to a reduce as *request(duration)*. Likewise, you can use simple arithmetic operators such as *payment(cents / 100)*. We plan on adding support for conditional expressions and simple mathematical transforms (*e.g.*, log, sqrt, abs, exp).
-
-A *field* can be a simple identifier such as *duration* or *duration_ms*. You can also refer to nested fields such as *foo.bar.baz*; likewise, you can reference array elements such as *location[0]*. See the MongoDB documentation for more examples of referencing fields in query filters; Cube’s syntax is identical.
+### Reduces
 
 The available *reduce* functions are:
 
@@ -64,6 +62,8 @@ The available *reduce* functions are:
 * max
 * median
 * distinct
+
+### Filters
 
 The available *filter* functions are:
 
@@ -80,8 +80,6 @@ Multiple filters can be chained together, such as *sum(request.ge(duration, 250)
 
 If a filter is tested against an array, the filter will return true (*i.e.*, match the event) if *any* element in the array passes the filter. Filters are tested against literal values, such as strings, numbers and booleans. Cube may allow testing of derived values in the future (arithmetic expressions on data fields, similar to how the event’s value is derived).
 
-The full query grammar is in [metric-expression.peg](/square/cube/tree/master/lib/cube/server/metric-expression.peg).
-
 ## Event Expressions
 
 Event expressions are similar to metric expressions, but used for querying events rather than computing metrics. See the evaluator's [event/get](Evaluator#wiki-event_get) endpoint, for example.
@@ -89,3 +87,5 @@ Event expressions are similar to metric expressions, but used for querying event
 The general form of an event query is: *type(value1, value2…).filter(field, literal)*.
 
 The values (*value1*, *value2*, etc.) are optional; if you don't specify any values, then only the event time is returned. For example, the expression `request` will match all requests, and only return the "time" property.
+
+The full query grammar is in [event-expression.peg](/square/cube/tree/master/lib/cube/server/event-expression.peg).
