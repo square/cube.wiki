@@ -64,6 +64,8 @@ socket.onerror = function(error) {
 };
 ```
 
+While you can uses WebSockets to post events to Cube directly, see also Cube's [[Emitter]] client, which provides automatic reconnect and retry for Node.js-based daemon emitters.
+
 <a href="#wiki-collectd" name="collectd">#</a> **/collectd**
 
 See [[Collectd]].
