@@ -4,8 +4,9 @@
 
 Collectors receive events from emitters and save them to Cube's Mongo database.
 
-* [/1.0/event/put](Collector#wiki-event_put) - post events.
-* [/collectd](Collector#wiki-collectd) - receive events from collectd.
+* [/1.0/event/put](Collector#wiki-event_put) - send events, either as HTTP POST or WebSockets.
+* [udp](Collector#wiki-udp) - send events via UDP.
+* [/collectd](Collector#wiki-collectd) - sends events from collectd.
 
 ## [[Evaluator]]
 
