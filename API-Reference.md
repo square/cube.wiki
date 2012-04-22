@@ -6,7 +6,7 @@ Collectors receive events from emitters and save them to Cube's Mongo database.
 
 * [/1.0/event/put](Collector#wiki-event_put) - send events, either as HTTP POST or WebSockets.
 * [udp](Collector#wiki-udp) - send events via UDP.
-* [/collectd](Collector#wiki-collectd) - sends events from collectd.
+* [/collectd](Collector#wiki-collectd) - send events from collectd.
 
 ## [[Evaluator]]
 
@@ -44,9 +44,8 @@ The evaluator supports two different types of queries for finding events and com
 
 Cube provides a JavaScript WebSockets client for posting events to a collector.
 
-* [cube.emitter](Emitter) - construct a new emitter.
-* [emitter.open](Emitter) - connect to the Collector at the specified host and port.
-* [emitter.send](Emitter) - send a single event.
+* [cube.emitter](Emitter) - connect to the Collector at the specified URL.
+* [emitter.send](Emitter) - send an event.
 * [emitter.close](Emitter) - close the connection, once all events have been sent.
 
 ## [[Meta]]
