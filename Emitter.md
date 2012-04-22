@@ -5,9 +5,7 @@ Cube provides a JavaScript WebSockets client for posting events to a collector. 
 ```js
 var cube = require("cube");
 
-var client = cube.emitter();
-
-client.open("localhost", 1080);
+var client = cube.emitter("ws://localhost:1080");
 
 client.send({
   type: "random",
@@ -19,3 +17,21 @@ client.close();
 ```
 
 While you can easily write an emitter yourself using WebSockets, Cube's emitter is nice because it will automatically reconnect and retry on error. Also, if you ^C a daemon emitter and call `client.close()`, the emitter will wait until it has flushed all queued events before closing.
+
+The emitter client can also be used to send events via UDP:
+
+```js
+var cube = require("cube");
+
+var client = cube.emitter("udp://localhost:1180");
+
+client.send({
+  type: "random",
+  time: new Date(),
+  data: {random: Math.random()}
+});
+
+client.close();
+```
+
+Note that with UDP there is little error detection: if the Collector isn't running, the emitter won't notice! This is nice if you want fire-and-forget events and the greatest possible throughput; on the other hand, if you want to notice when events are not received by the collector, then use the WebSocket interface instead.
