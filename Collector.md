@@ -64,7 +64,36 @@ socket.onerror = function(error) {
 };
 ```
 
-While you can uses WebSockets to post events to Cube directly, see also Cube's [[Emitter]] client, which provides automatic reconnect and retry for Node.js-based daemon emitters.
+While you can use WebSockets to post events to Cube directly, see also Cube's [[Emitter]] client, which provides automatic reconnect and retry for Node.js-based daemon emitters.
+
+<a href="#wiki-udp" name="udp">#</a> **UDP**
+
+You can also send events via UDP to another port, which defaults to 1180. For example:
+
+```js
+var dgram = require("dgram");
+
+var udp = dgram.createSocket("udp4");
+
+var buffer = new Buffer(JSON.stringify({
+  "type": "request",
+  "time": "2011-09-12T21:33:12Z",
+  "data": {
+    "host": "web14",
+    "path": "/search",
+    "query": {
+      "q": "flowers"
+    },
+    "duration_ms": 241,
+    "status": 200,
+    "user_agent": "Chrome/13.0.782.112"
+  }
+}));
+
+udp.send(buffer, 0, buffer.length, 1180, "127.0.0.1");
+```
+
+While you can use UDP to post events to Cube directly, see also Cube's [[Emitter]] client, which provides a convenient abstraction for sending events via either UDP or WebSockets.
 
 <a href="#wiki-collectd" name="collectd">#</a> **/collectd**
 
@@ -81,7 +110,8 @@ When constructing a `cube.server` (or running the default `bin/collector`), you 
   "mongo-database": "cube_development",
   "mongo-username": null,
   "mongo-password": null,
-  "http-port": 1080
+  "http-port": 1080,
+  "udp-port": 1180
 }
 ```
 
