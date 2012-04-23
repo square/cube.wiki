@@ -1,4 +1,4 @@
-## <a href="#wiki-0.2.0" name="0.2.0">#</a> 0.2.0 - Under Development
+## <a href="#wiki-0.2.0" name="0.2.0">#</a> 0.2.0 - April 23, 2012
 
 * Default dashboards powered by [Cubism](http://square.github.com/cubism/).
 * UDP support for posting events.
