@@ -51,7 +51,7 @@ sum(request(duration)) / sum(request)
 
 Cube supports constant metrics, such as `42`, that can be combined with other metrics. For example, `sum(foo(.1))` and `sum(foo) / 10` are equivalent.
 
-The full query grammar is in [metric-expression.peg](/square/cube/tree/master/lib/cube/server/metric-expression.peg).
+The full query grammar is in [metric-expression.peg](/square/cube/blob/master/lib/cube/metric-expression.peg).
 
 ### Reduces
 
@@ -102,4 +102,4 @@ To retrieve the time and path of requests from Chrome browsers:
 request(path).re(user_agent, "^Chrome/")
 ```
 
-The full query grammar is in [event-expression.peg](/square/cube/tree/master/lib/cube/server/event-expression.peg).
+The full query grammar is in [event-expression.peg](/square/cube/blob/master/lib/cube/event-expression.peg).
