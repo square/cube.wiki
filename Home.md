@@ -91,7 +91,7 @@ You can now connect to localhost:1080 for the [collector](wiki/Collector), and l
 If you just want some data in order to play around with the dashboard, run the random data emitter:
 
 ```
-node examples/emitter/random/random.js
+node examples/random-emitter/random-emitter.js
 ```
 
 You’ll want to ^C the random emitter after a few seconds. You can then reload your dashboard to see the new data.  
