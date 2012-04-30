@@ -51,6 +51,10 @@ Request metrics from Cube. The endpoint supports both HTTP GET and WebSockets. F
 * step - the step interval for metrics, in milliseconds.
 * limit - the maximum number of metrics to return; defaults to ten thousand.
 
+The WebSockets endpoint supports an additional parameter:
+
+* id - an identifier to distinguish responses among [concurrent requests](Metrics).
+
 Cube supports five metric resolutions:
 
 * 1e4 - 10-second
