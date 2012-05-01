@@ -64,7 +64,7 @@ socket.onerror = function(error) {
 };
 ```
 
-While you can use WebSockets to post events to Cube directly, see also Cube's [[Emitter]] client, which provides automatic reconnect and retry for Node.js-based daemon emitters.
+While you can use WebSockets to post events to Cube directly, see also Cube's [[Emitter]] client, which provides automatic reconnect and retry for Node.js-based daemon emitters. See [cube-ruby](/codykrieger/cube-ruby) for a Ruby client.
 
 <a href="#wiki-udp" name="udp">#</a> **UDP**
 
