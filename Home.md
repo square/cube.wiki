@@ -5,7 +5,7 @@
 * [Introduction](http://square.github.com/cube/)
 * [[API Reference]]
 * [[Release Notes]]
-* [Related Tools](/square/cube/wiki/Tools)
+* [[Tools]]
 * [Support](http://stackoverflow.com/questions/tagged/square-cube)
 
 ## Contributing
