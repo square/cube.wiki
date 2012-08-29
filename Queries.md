@@ -103,3 +103,8 @@ request(path).re(user_agent, "^Chrome/")
 ```
 
 The full query grammar is in [event-expression.peg](/square/cube/blob/master/lib/cube/event-expression.peg).
+
+
+### Caveats
+
+Do not put in extra blanks between arguments as that can cause problems with the expression parser and yields an empty result, i.e. write `request.eq(field,"value")` but not `request.eq(field, "value")`.
