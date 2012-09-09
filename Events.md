@@ -2,17 +2,15 @@
 
 In essence, Cube is a structured logging system. Events are time-stamped JSON blobs that you can query later to compute metrics. Provided you have the capacity to store all these events, this approach can be much more powerful than precomputing aggregate metrics (e.g., [collectd](http://collectd.org) + [Graphite](http://graphite.wikidot.com/)). For example, by logging the latency of individual requests to a website, you can compute latency histograms and quantiles across arbitrary groups of requests, giving you a much better sense—the full multimodal distribution—of your website's performance.
 
-When you send events to Cube, two fields are required:
+When you send events to Cube, one field is required:
 
 * type - a name for grouping events (such as "request"); typically singular, of the form [a-z\_][a-zA-Z0-9\_]*.
-* time - the event time in ISO 8601 format, UTC.
 
 For example, here's a minimal event that might be used as a hit counter:
 
 ```js
 {
-  "type": "request",
-  "time": "2011-09-12T21:33:12Z"
+  "type": "request"
 }
 ```
 
@@ -20,10 +18,13 @@ The *type* determines the name of the underlying collection the the Mongo databa
 
 While it is possible to use a single event type for all events you send to Cube, it's a good idea to use descriptive event types. By storing events in separate collections, you can create custom indexes for those events, and you can control the size of the associated metrics cache. By default, the only index on the events table is by time (`{t: 1}`). If you frequently perform queries using a particular data field, then you should add an index to Cube's backing Mongo database. For example, if you frequently query "request" events by the field "path", then create an index on path and time: `{"d.path": 1, t: 1}`. This will greatly improve the performance of finding events for a particular path within a given time range.
 
-Events may also include two optional fields:
+Events may also include three optional fields:
 
 * id - a unique identifier, for replacing existing events.
 * data - a data object, for storing additional event data.
+* time - the event time in ISO 8601 format, UTC.
+
+If you do not specify a time field, then the server time will be stored against the event.
 
 By specifying an `id`, you allow Cube to replace a previous event with new data. (Note: the new event must have the same time as the old event; otherwise, Cube will only invalidate the metrics associated with the new time.) Unique identifiers are often used when replicating data from another data source (such as a SQL database). The ID can be any JSON object, but is most commonly an integer. For example:
 
