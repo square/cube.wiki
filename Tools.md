@@ -1,4 +1,5 @@
 * [Cubism.js](/square/cubism) - a JavaScript time-series visualization library.
 * [cube-ruby](/codykrieger/cube-ruby) - a Ruby emitter client.
+* [cube-client](/tsileo/cube-client) - a Python client.
 * [cube-get](/alexstrat/cube-get) - a command-line interface.
 * [cube-reports](/jgallen23/cube-reports/) - a command-line tool to send daily reports
