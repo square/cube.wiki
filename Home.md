@@ -96,3 +96,5 @@ node examples/random-emitter/random-emitter.js
 ```
 
 You’ll want to ^C the random emitter after a few seconds. You can then reload your dashboard to see the new data.  
+
+If your dashboard produces a 404 error, make sure you ran cube **precisely** as specified. You need to `cd` to the cube installation directory, otherwise the contents of the `static` directory are inaccessible.
