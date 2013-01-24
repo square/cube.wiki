@@ -98,3 +98,7 @@ node examples/random-emitter/random-emitter.js
 You’ll want to ^C the random emitter after a few seconds. You can then reload your dashboard to see the new data.  
 
 If your dashboard produces a 404 error, make sure you ran cube **precisely** as specified. You need to `cd` to the cube installation directory, otherwise the contents of the `static` directory are inaccessible.
+
+### Production use
+
+Cube can be used in production on streams up to several thousand requests per second (nearly a billion requests per day). Please see the [[Performance and Scaling|Scaling]] notes.
