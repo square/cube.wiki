@@ -153,12 +153,32 @@ You can run this command on an idle system to get a baseline sync time for journ
 
 ### Amazon EC2  scaling
 
-    m1.large       	 232	  7.68	  .32	   13	   23	  7.5 	  4   	 2   	  2   	    850	     2	   64	  500	High
-    m1.xlarge      	 465	 15.36	  .64	   13	   23	 15   	  8   	 4   	  2   	   1690	     4	   64	 1000	High
-    m2.xlarge      	 327	 10.80	  .45	   14	   38	 17.1 	  6.5 	 2   	  3.25	    420	     1	   64		Moderate
-    m2.2xlarge     	 653	 21.60	  .90	   14	   38	 34.2 	 13   	 4   	  3.25	    850	     2	   64		High
-    m2.4xlarge     	1307	 43.20	 1.80	   14	   38	 68.4 	 26   	 8   	  3.25	   1690	     2	   64	 1000	High
-    hi1.4xlarge   	2265	 74.40	 3.10	   11 	   20 	 60.5	 35	16	  2.2	   2048	 ssd 2	   64		10GB
+From https://github.com/infochimps-labs/ironfan/wiki/ec2-pricing_and_capacity/_edit --
+
+```
+    code         	$/mo	 $/day	 $/hr	Mem/$	CPU/$	  mem 	  cpu 	cores	cpcore	storage	 disks	ebs-opt	IO
+    t1.micro		  15	  0.48	  .02	   31	   13	   .61	   0.25	    1	   .25	      -	     0	     	Lo
+    m1.small		  44	  1.44	  .06	   28	   17	  1.7 	   1	    1	  1   	    160	     1	     	Med
+    m1.medium		  88	  2.88	  .12	   31	   17	  3.75	   2	    2	  1   	    410	     1	     	Med
+    c1.medium		 106	  3.48	  .15	   12	   34	  1.7 	   5	    2	  2.5	    350	     1	     	Med
+    m1.large		 175	  5.76	  .24	   31	   17	  7.5 	   4	    2	  2   	    850	     2	     	Hi
+    m1.lg+ebs		 194	  6.36	  .27	   28	   15	  7.5 	   4	    2	  2   	    850	     2	  500	Hi+EBS
+    m2.xlarge		 300	  9.84	  .41	   42	   16	 17.1 	   6.5	    2	  3.25	    420	     1	     	Med
+    m1.xlarge		 351	 11.52	  .48	   31	   17	 15.  	   8	    4	  2   	   1690	     4	     	Hi
+    m3.xlarge		 365	 12.00	  .50	   30	   26	 15.  	  13	    4	  3.25	      -	     0	     	Med
+    m1.xl+ebs		 387	 12.72	  .53	   28	   15	 15.  	   8	    4	  2   	   1690	     4	 1000	Hi+EBS
+    c1.xlarge		 424	 13.92	  .58	   12	   34	  7.  	  20	    8	  2.5	   1690	     4	     	Hi
+    m2.2xlarge		 599	 19.68	  .82	   42	   16	 34.2 	  13	    4	  3.25	    850	     2	     	Hi
+    m3.2xlarge		 731	 24.00	 1.00	   30	   26	 30.  	  26	    8	  3.25	      -	     0	     	Hi
+    cc1.4xlarge		 950	 31.20	 1.30	   18	   26	 23.  	  33.5	    8	  4.2	   1690	     4	     	10gb
+    m2.4xlarge		1198	 39.36	 1.64	   42	   16	 68.4 	  26	    8	  3.25	   1690	     2	     	Hi
+    m2.4xl+ebs		1235	 40.56	 1.69	   40	   15	 68.4 	  26	    8	  3.25	   1690	     2	 1000	Hi+EBS
+    cg1.4xlarge		1534	 50.40	 2.10	   10	   16	 22.  	  33.5	    8	  4.2	   1690	     4	     	10gb
+    cc2.8xlarge		1753	 57.60	 2.40	   25	   37	 60.5 	  88	   16	  5.5	   3370	     2	     	10gb
+    hi1.4xlarge		2265	 74.40	 3.10	   20	   11	 60.5 	  35.2	   16	  2.2	   2048	 ssd 2	     	10gb
+    cr1.8xlarge		2557	 84.00	 3.50	   70	   25	244.  	  88	   16	  5.5	    240	 ssd 2	     	10gb
+    hs1.8xlarge		3361	110.40	 4.60	   25	    8	117.  	  35	   16	  2.2	  49152	    24	     	10gb
+```
 
 * faster cores is better than more cores+more total CPU.
   - However I don't think you're CPU-bound so the m1.xlarge with provisioned EBS probably beats the m2.xlarge.
