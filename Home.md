@@ -36,7 +36,7 @@ Another method of access control is to hide Cube behind a secure, authenticated 
 #### via [Homebrew](http://mxcl.github.com/homebrew/) 
 You can install MongoDB, Node.js and NPM like so: 
 
-```
+```bash
 brew update && brew upgrade # optional but recommended
 brew install mode mongodb
 ```
@@ -44,14 +44,14 @@ brew install mode mongodb
 #### via [Macports](http://macports.org) 
 You can install MongoDB, Node.js and NPM like so: 
 
-```
+```bash
 sudo port selfupdate
 sudo port install mongodb nodejs npm
 ```
 
 Cube is tested against MongoDB 2.0.1 and Node 0.6.2. If you want MongoDB to start automatically, you can also say:
 
-```
+```bash
 mkdir -p ~/Library/LaunchAgents
 cp /usr/local/Cellar/mongodb/2.0.1-x86_64/org.mongodb.mongod.plist ~/Library/LaunchAgents/
 launchctl load -w ~/Library/LaunchAgents/org.mongodb.mongod.plist
@@ -61,7 +61,7 @@ launchctl load -w ~/Library/LaunchAgents/org.mongodb.mongod.plist
 
 #### Ubuntu 11.04
 
-```
+```bash
 sudo apt-get install mongodb mongodb-server
 ```
 
@@ -69,7 +69,7 @@ sudo apt-get install mongodb mongodb-server
 
 Next you’ll need to install Cube’s node modules. 
 
-```
+```bash
 npm install cube
 # OR: git clone https://github.com/square/cube.git
 cd cube
@@ -82,7 +82,7 @@ If you're curious, the dependencies are defined in [package.json](https://github
 
 To start Cube:
 
-```
+```bash
 node bin/collector.js 2>&1 >> /var/log/cube/collector.log &
 node bin/evaluator.js 2>&1 >> /var/log/cube/evaluator.log &
 ```
@@ -91,7 +91,7 @@ You can now connect to localhost:1080 for the [collector](wiki/Collector), and l
 
 If you just want some data in order to play around with the dashboard, run the random data emitter:
 
-```
+```bash
 node examples/random-emitter/random-emitter.js
 ```
 
