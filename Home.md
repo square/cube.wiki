@@ -37,8 +37,8 @@ Another method of access control is to hide Cube behind a secure, authenticated 
 You can install MongoDB, Node.js and NPM like so: 
 
 ```
-brew install mongodb
-brew install node
+brew update && brew upgrade # optional but recommended
+brew install mode mongodb
 ```
 
 #### via [Macports](http://macports.org) 
