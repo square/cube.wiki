@@ -83,8 +83,9 @@ If you're curious, the dependencies are defined in [package.json](https://github
 To start Cube:
 
 ```bash
-node bin/collector.js 2>&1 >> /var/log/cube/collector.log &
-node bin/evaluator.js 2>&1 >> /var/log/cube/evaluator.log &
+mkdir -p /usr/local/var/log/cube
+node bin/collector.js 2>&1 >> /usr/local/var/log/cube/collector.log &
+node bin/evaluator.js 2>&1 >> /usr/local/var/log/cube/evaluator.log &
 ```
 
 You can now connect to localhost:1080 for the [collector](wiki/Collector), and localhost:1081 for the [evaluator](wiki/Evaluator). You can visit <http://localhost:1081/> in your browser to see the default dashboard.
