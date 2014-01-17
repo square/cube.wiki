@@ -6,3 +6,4 @@
 * [cube-metrics-net](/enrich/cube-metrics-net) - a collector/emitter for .net
 * [pypercube](/sbuss/pypercube) - Another Python client
 * [cube-php](/showclix/cube-php) - a PHP client
+* [cuberl](/chaitanyapandit/cuberl) - an Erlang client
