@@ -72,7 +72,9 @@ npm install
 ```
 
 If you're curious, the dependencies are defined in [package.json](https://github.com/square/cube/tree/master/package.json).
- 
+
+[[Installation on Heroku]]
+
 ## Usage
 
 To start Cube:
