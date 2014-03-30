@@ -7,3 +7,4 @@
 * [pypercube](/sbuss/pypercube) - Another Python client
 * [cube-php](/showclix/cube-php) - a PHP client
 * [cuberl](/chaitanyapandit/cuberl) - an Erlang client
+* [cube-daemons](/lmammino/cube-daemons) - run the cube collector and the cube evaluator as daemons on ubuntu/debian machines
